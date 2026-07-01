@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaultPass</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 初始化主密码 -->
+    <div id="setup-view" class="view hidden">
+      <div class="logo">🔐</div>
+      <h1>欢迎使用 VaultPass</h1>
+      <p class="subtitle">设置主密码以保护您的保险库</p>
+      <form id="setup-form">
+        <div class="field">
+          <label for="setup-password">主密码</label>
+          <input type="password" id="setup-password" required minlength="8" placeholder="至少 8 位">
+        </div>
+        <div class="field">
+          <label for="setup-confirm">确认主密码</label>
+          <input type="password" id="setup-confirm" required minlength="8" placeholder="再次输入">
+        </div>
+        <p class="hint">主密码不会上传到任何服务器，请妥善保管。</p>
+        <button type="submit" class="btn primary">创建保险库</button>
+      </form>
+    </div>
+
+    <!-- 解锁 -->
+    <div id="unlock-view" class="view hidden">
+      <div class="logo">🔒</div>
+      <h1>解锁保险库</h1>
+      <form id="unlock-form">
+        <div class="field">
+          <label for="unlock-password">主密码</label>
+          <input type="password" id="unlock-password" required placeholder="输入主密码">
+        </div>
+        <p id="unlock-error" class="error hidden"></p>
+        <button type="submit" class="btn primary">解锁</button>
+      </form>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="vault-view" class="view hidden">
+      <header class="header">
+        <div class="header-left">
+          <span class="logo-small">🔐</span>
+          <span class="title">VaultPass</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-add" class="icon-btn" title="添加条目">+</button>
+          <button id="btn-lock" class="icon-btn" title="锁定">🔒</button>
+        </div>
+      </header>
+
+      <div class="search-bar">
+        <input type="search" id="search-input" placeholder="搜索网站或用户名...">
+      </div>
+
+      <div id="entries-list" class="entries-list"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p>暂无保存的密码</p>
+        <button id="btn-add-empty" class="btn secondary">添加第一条</button>
+      </div>
+    </div>
+
+    <!-- 添加/编辑条目 -->
+    <div id="entry-form-view" class="view hidden">
+      <header class="header">
+        <button id="btn-back" class="icon-btn back">←</button>
+        <span class="title" id="form-title">添加条目</span>
+      </header>
+      <form id="entry-form" class="entry-form">
+        <input type="hidden" id="entry-id">
+        <div class="field">
+          <label for="entry-title">名称</label>
+          <input type="text" id="entry-title" placeholder="例如：GitHub">
+        </div>
+        <div class="field">
+          <label for="entry-url">网址</label>
+          <input type="url" id="entry-url" placeholder="https://example.com">
+        </div>
+        <div class="field">
+          <label for="entry-username">用户名 / 邮箱</label>
+          <input type="text" id="entry-username" required placeholder="user@example.com">
+        </div>
+        <div class="field">
+          <label for="entry-password">密码</label>
+          <div class="password-row">
+            <input type="password" id="entry-password" required>
+            <button type="button" id="btn-generate" class="icon-btn" title="生成密码">🎲</button>
+            <button type="button" id="btn-toggle-pw" class="icon-btn" title="显示/隐藏">👁</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="entry-notes">备注</label>
+          <textarea id="entry-notes" rows="2" placeholder="可选"></textarea>
+        </div>
+        <button type="submit" class="btn primary">保存</button>
+        <button type="button" id="btn-delete" class="btn danger hidden">删除</button>
+      </form>
+    </div>
+  </div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

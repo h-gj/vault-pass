@@ -1,0 +1,171 @@
+.vaultpass-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  background: #1a1a2e;
+  color: #eee;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: vaultpass-slide-in 0.3s ease;
+}
+
+.vaultpass-save-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483646;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  animation: vaultpass-slide-down 0.3s ease;
+}
+
+.vaultpass-save-text strong {
+  font-weight: 700;
+}
+
+.vaultpass-save-banner button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.vaultpass-save-banner button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.vaultpass-save-banner button.primary {
+  background: white;
+  color: #667eea;
+  border-color: white;
+}
+
+.vaultpass-save-banner button.primary:hover {
+  background: #f0f0ff;
+}
+
+.vaultpass-autofill-dropdown {
+  position: fixed;
+  z-index: 2147483645;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  min-width: 240px;
+  max-width: 320px;
+  max-height: 280px;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.vaultpass-autofill-header {
+  padding: 10px 14px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #667eea;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  background: white;
+}
+
+.vaultpass-autofill-item .notes {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.vaultpass-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: #e53e3e;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.vaultpass-autofill-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+}
+
+.vaultpass-autofill-item:last-child {
+  border-bottom: none;
+}
+
+.vaultpass-autofill-item:hover {
+  background: #f5f5ff;
+}
+
+.vaultpass-autofill-item .username {
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+}
+
+.vaultpass-fill-icon {
+  position: fixed;
+  z-index: 2147483644;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
+  pointer-events: auto;
+}
+
+.vaultpass-fill-icon:hover {
+  transform: scale(1.1);
+}
+
+.vaultpass-fill-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: white;
+}
+
+@keyframes vaultpass-slide-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes vaultpass-slide-down {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}

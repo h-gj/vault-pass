@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaultPass 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔐 VaultPass 设置</h1>
+      <p>管理您的密码保险库</p>
+    </header>
+
+    <section class="card">
+      <h2>密码生成器</h2>
+      <div class="generator">
+        <div class="gen-options">
+          <label>长度: <span id="length-val">16</span></label>
+          <input type="range" id="gen-length" min="8" max="64" value="16">
+          <div class="checkboxes">
+            <label><input type="checkbox" id="gen-upper" checked> 大写字母</label>
+            <label><input type="checkbox" id="gen-lower" checked> 小写字母</label>
+            <label><input type="checkbox" id="gen-numbers" checked> 数字</label>
+            <label><input type="checkbox" id="gen-symbols" checked> 符号</label>
+          </div>
+        </div>
+        <div class="gen-result">
+          <input type="text" id="generated-password" readonly>
+          <button id="btn-gen" class="btn">生成</button>
+          <button id="btn-copy" class="btn secondary">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>安全</h2>
+      <p class="info">所有密码均使用 AES-256-GCM 加密，主密码经 PBKDF2（600,000 次迭代）派生密钥。数据仅存储在本地浏览器中。</p>
+      <div class="actions">
+        <button id="btn-lock-now" class="btn danger">立即锁定保险库</button>
+        <button id="btn-export" class="btn secondary">导出保险库（JSON）</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>关于</h2>
+      <p class="info">VaultPass v1.0.0 — 开源密码管理器 Chrome 扩展</p>
+    </section>
+  </div>
+  <script src="options.js" type="module"></script>
+</body>
+</html>
